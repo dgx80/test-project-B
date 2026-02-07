@@ -1,0 +1,12 @@
+# Viber Project Configuration
+# Loaded by all workflows at runtime
+
+user_name: ""
+communication_language: "en"
+output_folder: ".viber/output"
+
+# Git settings
+git:
+  auto_stage: false
+  default_branch: "main"
+  co_author: "Claude <noreply@anthropic.com>"

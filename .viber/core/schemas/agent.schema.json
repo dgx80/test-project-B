@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://viber.dev/schemas/agent.schema.json",
+  "title": "Viber Agent",
+  "description": "Schema for .viber/agents/*.agent.yaml files",
+  "type": "object",
+  "required": ["agent"],
+  "properties": {
+    "agent": {
+      "type": "object",
+      "required": ["metadata", "persona"],
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "required": ["id", "name"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Unique identifier for the agent",
+              "pattern": "^[a-zA-Z0-9._/-]+$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Display name of the agent",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "description": "Short title/subtitle for the agent"
+            },
+            "icon": {
+              "type": "string",
+              "description": "Emoji icon for the agent"
+            }
+          }
+        },
+        "persona": {
+          "type": "object",
+          "required": ["role"],
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "The role/job title of the agent",
+              "minLength": 1
+            },
+            "identity": {
+              "type": "string",
+              "description": "Detailed identity and expertise"
+            },
+            "communication_style": {
+              "type": "string",
+              "description": "How the agent communicates"
+            },
+            "principles": {
+              "type": "string",
+              "description": "Guiding principles (multiline)"
+            }
+          }
+        },
+        "critical_actions": {
+          "type": "array",
+          "description": "Actions the agent must always perform",
+          "items": {
+            "type": "string"
+          }
+        },
+        "menu": {
+          "type": "array",
+          "description": "Menu entries for user interaction",
+          "items": {
+            "type": "object",
+            "required": ["trigger", "action", "description"],
+            "properties": {
+              "trigger": {
+                "type": "string",
+                "description": "Short code to trigger this action",
+                "pattern": "^[A-Z]{2,4}$"
+              },
+              "match": {
+                "type": "string",
+                "description": "Keywords/phrases that match this action"
+              },
+              "action": {
+                "type": "string",
+                "description": "What the agent does for this action"
+              },
+              "description": {
+                "type": "string",
+                "description": "Human-readable description"
+              }
+            }
+          }
+        },
+        "commands": {
+          "type": "object",
+          "description": "Command templates with placeholders",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "description": "Label categories for categorization",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

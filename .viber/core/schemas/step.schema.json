@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://viber.dev/schemas/step.schema.json",
+  "title": "Viber Workflow Step",
+  "description": "Schema for .viber/workflows/*/steps/*.md structure",
+  "type": "object",
+  "required": ["title", "sequence"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Step title (# heading)",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "array",
+      "description": "Execution rules for this step",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sequence": {
+      "type": "array",
+      "description": "Ordered list of actions to perform",
+      "items": {
+        "type": "object",
+        "required": ["action"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Action name or description"
+          },
+          "command": {
+            "type": "string",
+            "description": "Bash command to execute (optional)"
+          },
+          "description": {
+            "type": "string",
+            "description": "What this action does"
+          }
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "description": "Where to go after this step",
+      "properties": {
+        "next_step": {
+          "type": "string",
+          "description": "Next step file to load",
+          "pattern": "^step-[0-9]{2}-[a-z-]+\\.md$"
+        },
+        "on_success": {
+          "type": "string",
+          "description": "Step to load on success"
+        },
+        "on_cancel": {
+          "type": "string",
+          "description": "Action on cancel (abort, previous, etc.)",
+          "enum": ["abort", "previous", "menu"]
+        },
+        "on_error": {
+          "type": "string",
+          "description": "Step or action on error"
+        }
+      }
+    },
+    "error_handling": {
+      "type": "array",
+      "description": "Error handling rules",
+      "items": {
+        "type": "object",
+        "required": ["error", "action"],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error condition"
+          },
+          "action": {
+            "type": "string",
+            "description": "What to do when this error occurs"
+          }
+        }
+      }
+    },
+    "success_metrics": {
+      "type": "array",
+      "description": "Criteria to consider this step successful",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
